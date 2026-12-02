@@ -22,7 +22,9 @@ require("lazy").setup("plugins")
 --require("lazy").setup("plugins", lazy_opts)
 --require("snipets")
 
-for _, file in ipairs(vim.fn.glob("./lua/vim-helpers" .. "/*.lua", false, true)) do
+local helper_dir = vim.fn.stdpath("config") .. "/lua/vim-helpers"
+
+for _, file in ipairs(vim.fn.glob(helper_dir .. "/*.lua", false, true)) do
     local module = "vim-helpers." .. vim.fn.fnamemodify(file, ":t:r")
     require(module).setup()
 end
