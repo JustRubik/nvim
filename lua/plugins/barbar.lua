@@ -15,7 +15,7 @@ return {
 			tabpages = true,
 			clickable = true,
 			preset = "powerline",
-			hl = "MarkviewPalette0Fg",
+			-- hl = "MarkviewPalette0Fg",
 			icons = {
 				filetype = { custom_colors = true },
 				separator = { left = "", right = "" },
