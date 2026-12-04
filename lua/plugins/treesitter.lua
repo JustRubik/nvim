@@ -52,7 +52,7 @@ return {
 		})
 
 		for name in pairs(vim.api.nvim_get_hl(0, { link = true })) do
-			if name:match("%.markdown$") then
+			if name:match("%.markdown$") or name:match("%.markdown_inline$") then
 				vim.api.nvim_set_hl(0, name, {
 					bg = "NONE",
 					update = true,
