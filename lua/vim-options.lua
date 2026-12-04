@@ -28,22 +28,6 @@ vim.keymap.set("x", "<leader>p", '"_dP')
 -- vim.opt.colorcolumn = "94"
 vim.opt.clipboard = "unnamedplus"
 
--- floating errors
-vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float)
-vim.keymap.set("n", "<leader>pe", vim.diagnostic.goto_prev)
-vim.keymap.set("n", "<leader>ne", vim.diagnostic.goto_next)
-
-vim.keymap.set("n", "<leader>ce", function()
-	local diagnostics = vim.diagnostic.get(0, { lnum = vim.fn.line(".") - 1 })
-	if #diagnostics > 0 then
-		local message = diagnostics[1].message
-		vim.fn.setreg("+", message)
-		print("Copied diagnostic: " .. message)
-	else
-		print("No diagnostic at cursor")
-	end
-end, { noremap = true, silent = true })
-
 -- fk llm-ls
 local notify_original = vim.notify
 vim.notify = function(msg, ...)
@@ -67,6 +51,8 @@ vim.keymap.set("n", "<A-l>", ":vertical resize +1<CR>")
 vim.keymap.set("n", "<A-k>", ":resize +1<CR>")
 vim.keymap.set("n", "<A-j>", ":resize -1<CR>")
 
+vim.keymap.set("n", "<leader>xx", ":q<CR>", {})
+
 -- Kiểm tra nếu đang chạy trên Windows
 if vim.fn.has("win32") == 1 then
 	-- Ưu tiên pwsh (PowerShell Core) nếu có, nếu không thì dùng powershell mặc định
@@ -80,20 +66,3 @@ if vim.fn.has("win32") == 1 then
 	vim.opt.shellquote = ""
 	vim.opt.shellxquote = ""
 end
-
--- start barbar config
--- next/prev buffer
-vim.keymap.set("n", "<S-l>", "<Cmd>BufferNext<CR>")
-vim.keymap.set("n", "<S-h>", "<Cmd>BufferPrevious<CR>")
-
--- close buffer
-vim.keymap.set("n", "<leader>q", "<Cmd>BufferClose<CR>")
-vim.keymap.set("n", "<leader>we", "<Cmd>BufferClose<CR>")
-vim.keymap.set({ "n", "t" }, "<C-t>q", "<CMD>:BufferClose!<CR>", {})
--- end barbar config
-
-vim.keymap.set("n", "<leader>vt", ":ShowTree<CR>", { desc = "Show directory tree in floating window" })
-
-vim.keymap.set("n", "<leader>xx", ":q<CR>", {})
-
--- Mermaid
