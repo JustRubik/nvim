@@ -16,6 +16,7 @@ return {
 					"clangd",
 					"neocmake",
 					"texlab",
+					"basedpyright",
 				},
 			})
 		end,
@@ -127,10 +128,20 @@ return {
 			--}
 
 			-- python
-			lspconfig["pylsp"] = {
-				capabilities = capabilities,
+			lspconfig["basedpyright"] = {
+        capabilities = capabilities,
+				settings = {
+					basedpyright = {
+						analysis = {
+							typeCheckingMode = "basic",
+							autoSearchPaths = true,
+							useLibraryCodeForTypes = true,
+							diagnosticMode = "openFilesOnly",
+						},
+					},
+				},
 			}
-			vim.lsp.enable("pylsp")
+      vim.lsp.enable("basedpyright")
 
 			-- bash
 			lspconfig["bashls"] = {
@@ -168,15 +179,15 @@ return {
 				capabilities = capabilities,
 				settings = {
 					texlab = {
-            build = {
-              onSave = false,
-            },
+						build = {
+							onSave = false,
+						},
 						chktex = {
 							onOpenAndSave = true,
 							onEdit = true,
 						},
 						diagnosticsDelay = 300,
-            latexFormatter = "latexindent",
+						latexFormatter = "latexindent",
 					},
 				},
 			}
