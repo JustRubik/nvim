@@ -1,3 +1,4 @@
+vim.g.clipboard = "osc52"
 vim.cmd("set expandtab")
 vim.cmd("set tabstop=2")
 vim.cmd("set softtabstop=2")
@@ -26,7 +27,6 @@ vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 -- paste over highlight word
 vim.keymap.set("x", "<leader>p", '"_dP')
 -- vim.opt.colorcolumn = "94"
-vim.opt.clipboard = "unnamedplus"
 
 -- fk llm-ls
 local notify_original = vim.notify
