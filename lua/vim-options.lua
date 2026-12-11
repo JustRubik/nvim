@@ -1,4 +1,4 @@
-vim.g.clipboard = "osc52"
+-- vim.g.clipboard = "osc52"
 vim.cmd("set expandtab")
 vim.cmd("set tabstop=2")
 vim.cmd("set softtabstop=2")
@@ -17,7 +17,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "markdown", "html", "typst", "asciidoc" },
 	callback = function()
 		vim.opt_local.wrap = false
-    vim.opt_local.modeline = false
+		vim.opt_local.modeline = false
 	end,
 })
 

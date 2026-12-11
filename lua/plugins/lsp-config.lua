@@ -1,34 +1,28 @@
 return {
 	{
 		"williamboman/mason.nvim",
+		-- version = "v1.11.0",
 		config = function()
-			require("mason").setup({ PATH = "prepend" })
+			require("mason").setup()
 		end,
 	},
 	{
 		"williamboman/mason-lspconfig.nvim",
-		config = function()
-			require("mason-lspconfig").setup({
-				ensure_installed = {
-					"lua_ls",
-					"ts_ls",
-					"eslint",
-					"clangd",
-					"neocmake",
-					"texlab",
-					"basedpyright",
-				},
-			})
-		end,
+		lazy = false,
+		opts = {
+			auto_install = true,
+			-- manually install packages that do not exist in this list please
+			ensure_installed = { "zls", "gopls", "ts_ls", "clangd", "buf_ls" },
+		},
 	},
 	{
 		"neovim/nvim-lspconfig",
 		lazy = false,
 		config = function()
-			--local lspconfig = require("lspconfig")
-			local lspconfig = vim.lsp.config
+			local capabilities = vim.lsp.protocol.make_client_capabilities()
+			capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
 			-- lua
-			lspconfig["lua_ls"] = {
+			vim.lsp.config["lua_ls"] = {
 				cmd = { "lua-language-server" },
 				capabilities = capabilities,
 				settings = {
@@ -54,82 +48,76 @@ return {
 			}
 			vim.lsp.enable("lua_ls")
 
-			-- typescript
-			lspconfig["ts_ls"] = {
+			-- rust: run clippy instead of `cargo check` on save
+			vim.lsp.config["rust_analyzer"] = {
+				capabilities = capabilities,
+				settings = {
+					["rust-analyzer"] = {
+						diagnostics = { enable = false },
+						check = { command = "clippy" },
+					},
+				},
+			}
+			vim.api.nvim_create_autocmd("BufWritePre", {
+				pattern = "*.rs",
+				callback = function()
+					vim.lsp.buf.format({ async = false })
+				end,
+			})
+			-- end rust
+
+			vim.lsp.config["ts_ls"] = {
 				capabilities = capabilities,
 			}
-			vim.lsp.enable("ts_ls")
 
-			-- Js
-			lspconfig["eslint"] = {
+			vim.lsp.config["eslint"] = {
 				capabilities = capabilities,
 			}
-			vim.lsp.enable("eslint")
 
-			-- -- zig
-			-- lspconfig['zls'] = {
-			-- 	capabilities = capabilities,
-			-- }
-			--          vim.lsp.enable("zls")
-			--
-			-- -- yaml
-			-- lspconfig['yamlls'] = {
-			-- 	capabilities = capabilities,
-			-- }
-			--          vim.lsp.enable("yamlls")
-			--
-			-- tailwindcss
-			--lspconfig['tailwindcss'] = {
-			--	capabilities = capabilities,
-			--}
-			--vim.lsp.enable("tailwindcss")
-
-			-- golang
-			lspconfig["gopls"] = {
+			vim.lsp.config["zls"] = {
 				capabilities = capabilities,
 			}
-			vim.lsp.enable("gopls")
 
-			--java
-			-- lspconfig.jdtls.setup({
-			--     settings = {
-			--         java = {
-			--             configuration = {
-			--                 runtimes = {
-			--                     {
-			--                         name = "JavaSE-23",
-			--                         path = "/opt/homebrew/Cellar/openjdk/23.0.2/libexec/openjdk.jdk/Contents/Home",
-			--                         default = true,
-			--                     },
-			--                 },
-			--             },
-			--         },
-			--     },
-			-- })
+			vim.lsp.config["yamlls"] = {
+				capabilities = capabilities,
+			}
+
+			vim.lsp.config["tailwindcss"] = {
+				capabilities = capabilities,
+			}
+
+			vim.lsp.config["gopls"] = {
+				capabilities = capabilities,
+			}
 
 			-- nix
-			-- lspconfig['rnix'] = {
-			--              capabilities = capabilities,
-			--          }
-			--          vim.lsp.enable("rnix")
-			--
+			vim.lsp.config["nil_ls"] = {
+				capabilities = capabilities,
+			}
+
 			-- protocol buffer
-			--lspconfig.buf_ls.setup({ capabilities = capabilities })
+			vim.lsp.config["buf_ls"] = {
+				capabilities = capabilities,
+			}
 
 			-- docker compose
-			-- lspconfig['docker_compose_language_service'] = {
-			--              capabilities = capabilities,
-			--          }
-			--          vim.lsp.enable("docker_compose_language_service")
-			--
+			vim.lsp.config["docker_compose_language_service"] = {
+				capabilities = capabilities,
+			}
+
+			-- cobol
+			vim.lsp.config["cobol_ls"] = {
+				capabilities = capabilities,
+			}
+
 			-- svelte
-			--lspconfig['svelte'] = {
-			--    capabilities = capabilities,
-			--}
+			vim.lsp.config["svelte"] = {
+				capabilities = capabilities,
+			}
 
 			-- python
-			lspconfig["basedpyright"] = {
-        capabilities = capabilities,
+			vim.lsp.config["basedpyright"] = {
+				capabilities = capabilities,
 				settings = {
 					basedpyright = {
 						analysis = {
@@ -141,41 +129,28 @@ return {
 					},
 				},
 			}
-      vim.lsp.enable("basedpyright")
 
 			-- bash
-			lspconfig["bashls"] = {
+			vim.lsp.config["bashls"] = {
 				capabilities = capabilities,
 			}
-			vim.lsp.enable("bashls")
 
-			-- clang
-			lspconfig["clangd"] = {
-				-- cmd = { "clangd" },
+			-- protocol buffer
+			vim.lsp.config["buf_language_server"] = {
 				capabilities = capabilities,
 			}
-			vim.lsp.enable("clangd")
+
+			vim.lsp.config["asm_lsp"] = {
+				capabilities = capabilities,
+			}
 
 			-- cmake
-			lspconfig["neocmake"] = {
+			vim.lsp.config["neocmake"] = {
 				capabilities = capabilities,
 			}
-			vim.lsp.enable("neocmake")
-
-			-- marksman
-			lspconfig["marksman"] = {
-				capabilities = capabilities,
-			}
-			vim.lsp.enable("marksman")
-
-			-- assembly
-			lspconfig["asm-lsp"] = {
-				capabilities = capabilities,
-			}
-			vim.lsp.enable("asm-lsp")
 
 			-- texlab
-			lspconfig["texlab"] = {
+			vim.lsp.config["texlab"] = {
 				capabilities = capabilities,
 				settings = {
 					texlab = {
@@ -191,8 +166,34 @@ return {
 					},
 				},
 			}
-			vim.lsp.enable("texlab")
 
+			vim.api.nvim_create_autocmd("FileType", {
+				pattern = "proto",
+				callback = function()
+					vim.lsp.enable("buf_language_server")
+				end,
+			})
+
+			vim.lsp.enable({
+				"ts_ls",
+				"eslint",
+				"zls",
+				"yamlls",
+				"tailwindcss",
+				"gopls",
+				"nil_ls",
+				"buf_ls",
+				"docker_compose_language_service",
+				"cobol_ls",
+				"svelte",
+				"basedpyright",
+				"bashls",
+				"asm_lsp",
+				"rust_analyzer",
+				"sourcekit",
+				"neocmake",
+				"texlab",
+			})
 			-- lsp kepmap setting
 			vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
 			vim.keymap.set("n", "gi", vim.lsp.buf.implementation, {})
@@ -212,8 +213,6 @@ return {
 					java = "class",
 					lua = "function",
 					go = { "method", "struct", "interface" },
-					cpp = { "function", "struct", "namespace" },
-					c = { "function", "struct" },
 				}
 				local symbols = symbols_map[filetype] or "function"
 				require("fzf-lua").lsp_document_symbols({ symbols = symbols })
